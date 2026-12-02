@@ -1,0 +1,56 @@
+{
+  "name": "@postyard-mail/chat-sdk-adapter",
+  "version": "0.1.0",
+  "description": "Postyard email adapter for Chat SDK: threaded replies as drafts a person reviews",
+  "keywords": ["chat-sdk", "chat-adapter", "postyard", "email", "inbox", "drafts"],
+  "homepage": "https://postyard.dev",
+  "bugs": "https://github.com/postyard-mail/chat-adapter-postyard/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/postyard-mail/chat-adapter-postyard.git"
+  },
+  "license": "MIT",
+  "author": "Postyard",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=20.3"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "files": [
+    "dist",
+    "sample-messages.md"
+  ],
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "node -e \"fs.rmSync('dist', { recursive: true, force: true })\" && tsc",
+    "prepack": "pnpm build",
+    "prepublishOnly": "node -e \"for (const f of process.argv.slice(1)) if (/<[A-Z_]+>/.test(fs.readFileSync(f, 'utf8'))) { console.error(f + ' still has a placeholder in angle brackets'); process.exit(1) }\" package.json README.md",
+    "test": "pnpm build && node --test test/*.test.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@chat-adapter/shared": "^4.45.0",
+    "@postyard-mail/sdk": "~0.1.0"
+  },
+  "peerDependencies": {
+    "chat": "^4.45.0"
+  },
+  "devDependencies": {
+    "@chat-adapter/state-memory": "4.45.0",
+    "@types/node": "24.10.1",
+    "chat": "4.45.0",
+    "typescript": "5.9.3"
+  }
+}
